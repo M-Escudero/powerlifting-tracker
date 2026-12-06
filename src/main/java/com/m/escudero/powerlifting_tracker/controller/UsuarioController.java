@@ -7,6 +7,7 @@ import com.m.escudero.powerlifting_tracker.service.UsuarioService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -20,8 +21,16 @@ public class UsuarioController {
     }
 
     @GetMapping
-    public List<Usuario> listar(){
-        return usuarioService.listar();
+    public List<UsuarioResponseDTO> listar(){
+        List<Usuario> usuarios = usuarioService.listar();
+        List<UsuarioResponseDTO> resultado = new ArrayList<>();
+
+        for (Usuario usuario : usuarios){
+            UsuarioResponseDTO usuarioDto = new UsuarioResponseDTO(usuario.getId(), usuario.getNombre(), usuario.getEmail());
+            resultado.add(usuarioDto);
+        }
+
+        return resultado;
     }
 
     @PostMapping
